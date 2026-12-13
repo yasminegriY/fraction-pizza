@@ -140,8 +140,11 @@ h2{font-size:1.3rem;text-align:center;margin-bottom:8px}
 .room .wall{position:absolute;inset:0 0 44% 0;background:repeating-linear-gradient(90deg,#ffe6c4 0 6cqw,#ffdcae 6cqw 12cqw)}
 .room .floor{position:absolute;inset:56% 0 0 0;background:repeating-conic-gradient(#e2ad74 0 25%,#cf9257 0 50%) 0 0/12cqw 12cqw}
 .room .base{position:absolute;left:0;right:0;top:55%;height:2.2cqw;background:#9c6233}
-.room .win{position:absolute;left:5%;top:15%;width:28%;height:21%;background:linear-gradient(#9fd8ff,#d9f1ff);border:2cqw solid #fff;border-radius:3cqw;box-shadow:inset 0 0 0 .8cqw #e9d6bf;overflow:hidden;font-size:7cqw}
-.room .win span{position:absolute;animation:cloud 9s linear infinite}
+.room .win{position:absolute;left:22%;top:13%;width:24%;height:18%;background:linear-gradient(#9fd8ff,#d9f1ff);border:2cqw solid #fff;border-radius:3cqw;box-shadow:inset 0 0 0 .8cqw #e9d6bf;overflow:hidden;font-size:7cqw}
+.room .win span{position:absolute}
+.room .door{position:absolute;left:3%;width:15%;top:29%;height:26.6%;background:linear-gradient(90deg,#9a5a2c,#86491f);border:1.2cqw solid #5e2f12;border-bottom:none;border-radius:6cqw 6cqw 0 0;z-index:1;cursor:pointer;box-shadow:inset 0 0 0 1.6cqw rgba(255,255,255,.08)}
+.room .door:after{content:'';position:absolute;left:14%;top:52%;width:2.2cqw;height:2.2cqw;border-radius:50%;background:#f3c23c;box-shadow:0 0 0 .4cqw #b8860b}
+.room .door:before{content:'';position:absolute;inset:12% 18% 52% 18%;border:.6cqw solid rgba(0,0,0,.18);border-radius:4cqw 4cqw 1cqw 1cqw}
 @keyframes cloud{from{left:-30%}to{left:100%}}
 .room .sign{position:absolute;left:50%;top:2.5%;transform:translateX(-50%);background:#7a3e1d;color:#ffe7b3;font-weight:800;font-size:5.2cqw;padding:1.4cqw 4cqw;border-radius:3cqw;border:1cqw solid #b56a33;white-space:nowrap;cursor:pointer;box-shadow:0 1cqw 0 rgba(0,0,0,.2);z-index:3}
 .room .counter{position:absolute;left:60%;width:38%;top:41%;height:16%;background:linear-gradient(#b8743d,#94582a);border-radius:2cqw 2cqw 0 0;border-top:2cqw solid #e8c79a;z-index:2;display:flex;align-items:center;justify-content:space-around;font-size:8cqw}
@@ -160,7 +163,7 @@ h2{font-size:1.3rem;text-align:center;margin-bottom:8px}
 @keyframes sway{from{transform:translate(-50%,-50%) rotate(-6deg)}to{transform:translate(-50%,-50%) rotate(6deg)}}
 .room .walk{animation:walk 9s ease-in-out infinite}
 @keyframes walk{0%{left:30%;transform:translate(-50%,-50%) scaleX(1)}45%{left:70%;transform:translate(-50%,-50%) scaleX(1)}50%{left:70%;transform:translate(-50%,-50%) scaleX(-1)}95%{left:30%;transform:translate(-50%,-50%) scaleX(-1)}100%{left:30%;transform:translate(-50%,-50%) scaleX(1)}}
-.room .string{position:absolute;left:47%;top:12%;width:.5cqw;height:11%;background:#7a3e1d;z-index:1}
+.room .string{position:absolute;left:56%;top:12%;width:.5cqw;height:11%;background:#7a3e1d;z-index:1}
 .room .night{position:absolute;inset:0;background:radial-gradient(circle at 47% 26%,rgba(255,200,80,.35) 0 18%,rgba(20,10,40,.55) 45%);pointer-events:none;z-index:4;opacity:0;transition:opacity .6s}
 .room.dark .night{opacity:1}
 .room .pop{position:absolute;transform:translate(-50%,-50%);font-weight:800;font-size:4.5cqw;background:#fff;border-radius:3cqw;padding:.6cqw 2cqw;z-index:6;pointer-events:none;animation:rise 1.4s ease-out forwards;white-space:nowrap;box-shadow:0 1cqw 3cqw rgba(0,0,0,.15)}
@@ -176,7 +179,7 @@ h2{font-size:1.3rem;text-align:center;margin-bottom:8px}
 .paper .pstars{font-size:1.5rem;margin:4px 0}
 .paper .pquote{font-style:italic}
 .paper .psign{text-align:left;font-size:.9rem;margin-top:4px}
-.room .tshelf{position:absolute;left:34%;width:27%;top:38.3%;height:1.4cqw;background:#9c6233;border-radius:1cqw;z-index:1}
+.room .tshelf{position:absolute;left:23%;width:27%;top:40.3%;height:1.4cqw;background:#9c6233;border-radius:1cqw;z-index:1}
 </style>
 </head>
 <body>
@@ -676,7 +679,7 @@ function makeCritic(){
   if(L.type==='simple'){
     const opts=L.cuts.includes(8)?[[3,4,8],[1,2,8],[1,4,8]]:L.cuts.includes(6)?[[2,3,6],[1,2,6],[1,3,6]]:[[1,2,4]];
     const[n,d,cut]=pick(opts);
-    o={mode:'pizza',t,n,d,mustCut:cut,hn:n*cut/d,hd:cut,showFrac:true,
+    o={mode:'pizza',t,n,d,mustCut:cut,hn:n*cut/d,hd:cut,
       text:`אני רוצה ${fracWord(n,d)} פיצה עם ${t.name}, אבל רק פיצה שחתוכה ל-${cut} פרוסות! ${t.e}`};
   }else if(L.type==='word'){
     const P=pick([[[1,4],[1,8],[1,4]],[[1,2],[1,8],[1,8]],[[3,8],[1,4],[1,8]],[[1,4],[1,4],[3,8]]]);
@@ -710,9 +713,9 @@ $('#exitBtn').onclick=()=>{SND.tap();modal('<div class="mtitle">לחזור למ�
 /* ================= המסעדה שלי ================= */
 // מיקום כל קישוט בחדר (באחוזים), גודל ביחידות רוחב החדר
 const SPOTS_ROOM={
-  pic:{x:65,y:19,s:11},lamp:{x:47,y:26,s:9,cls:'sway'},plant:{x:93,y:63,s:13},
-  flowers:{x:25,y:61,s:7},balloons:{x:9,y:44,s:10,cls:'bob'},sax:{x:12,y:85,s:11,cls:'bob'},
-  cat:{x:50,y:95,s:10,cls:'walk'},fountain:{x:50,y:78,s:14},crown:{x:79,y:27,s:7,cls:'bob'},
+  pic:{x:88,y:17,s:10},lamp:{x:56.3,y:26,s:9},plant:{x:93,y:63,s:13},
+  flowers:{x:25,y:65,s:8},balloons:{x:23,y:47,s:9},sax:{x:12,y:85,s:11},
+  cat:{x:38,y:93,s:10},fountain:{x:50,y:78,s:14},crown:{x:79,y:28,s:7},
 };
 const TABLES=[[25,68],[72,69],[73,89]];
 const SEATS=[[12,64],[38,64],[59,65],[85,65],[60,85],[86,85]];
@@ -726,20 +729,19 @@ function renderRoom(fresh){
   if(!S.name)S.name='הפיצרייה שלי';
   const stars=totalStars(),guests=Math.min(SEATS.length,Math.ceil(stars/3));
   let h=`<div class="wall"></div><div class="floor"></div><div class="base"></div>
-    <div class="win"><span style="top:10%">☁️</span><span style="top:45%;animation-delay:-4s">☁️</span></div>
+    <div class="win"><span style="top:8%;left:12%">☁️</span><span style="top:48%;left:55%">☁️</span></div><div class="door" data-k="door"></div>
     <div class="sign" id="roomSign">🍕 ${restName()} ✏️</div>`;
-  h+=`<div class="it" data-k="door" style="left:22%;top:46%;font-size:13cqw">🚪</div>`;
   h+=`<div class="it" data-k="chef" style="left:79%;top:36%;font-size:14cqw;z-index:1">👨‍🍳</div>`;
   h+=`<div class="counter"><span data-k="oven" class="it" style="position:static;transform:none">🔥</span><span>🍕</span><span>🧀</span></div>`;
   if(S.owned.includes('lamp'))h+=`<div class="string"></div>`;
   TABLES.forEach(([x,y],i)=>h+=`<div class="table" style="left:${x}%;top:${y}%">${i===0&&S.owned.includes('flowers')?'':'🍕'}</div>`);
-  SEATS.slice(0,guests).forEach(([x,y],i)=>h+=`<div class="it guest" data-k="guest" style="left:${x}%;top:${y}%;font-size:9cqw;animation-delay:${-i*.4}s">${GUESTS[i]}</div>`);
+  SEATS.slice(0,guests).forEach(([x,y],i)=>h+=`<div class="it guest" data-k="guest" style="left:${x}%;top:${y}%;font-size:9cqw">${GUESTS[i]}</div>`);
   SHOP.forEach(it=>{const sp=SPOTS_ROOM[it.id];if(!sp)return;const own=S.owned.includes(it.id);
     const isNew=own&&fresh===it.id;
-    h+=`<div class="it ${own?(sp.cls||''):'ghost'} ${isNew?'new':''}" data-k="${it.id}" style="left:${sp.x}%;top:${sp.y}%;font-size:${sp.s}cqw"><span class="e">${it.e}</span>${own?'':`<span class="tag">🪙 ${it.price}</span>`}</div>`;});
+    h+=`<div class="it ${own?'':'ghost'} ${isNew?'new':''}" data-k="${it.id}" style="left:${sp.x}%;top:${sp.y}%;font-size:${sp.s}cqw"><span class="e">${it.e}</span>${own?'':`<span class="tag">🪙 ${it.price}</span>`}</div>`;});
   h+=`<div class="tshelf"></div>`;
   LEVELS.forEach((L,i)=>{const won=S.trophies&&S.trophies[i];
-    h+=`<div class="it ${won?'':'ghost'}" data-k="troph" data-i="${i}" style="left:${37.3+i*4.2}%;top:35.6%;font-size:4.2cqw"><span class="e">🏆</span></div>`;});
+    h+=`<div class="it ${won?'':'ghost'}" data-k="troph" data-i="${i}" style="left:${26.3+i*4.2}%;top:37.6%;font-size:4.2cqw"><span class="e">🏆</span></div>`;});
   h+=`<div class="night"></div>`;
   const room=$('#roomScene');const dark=room.classList.contains('dark');room.innerHTML=h;room.classList.toggle('dark',dark&&S.owned.includes('lamp'));
   $('#roomInfo').innerHTML=`⭐ ${stars} כוכבים · ${guests?`${guests} לקוחות קבועים`:'אין עדיין לקוחות קבועים'} · 🎁 ${S.owned.length}/${SHOP.length} קישוטים · 🏆 ${(S.trophies||[]).filter(Boolean).length}/${LEVELS.length}`
@@ -752,7 +754,7 @@ $('#roomScene').addEventListener('click',e=>{
       [['שמירה ✔',()=>{const v=$('#nameIn').value.trim();if(v){S.name=v;persist();}renderRoom();},'green']]);
     setTimeout(()=>{const i=$('#nameIn');i.focus();i.select();},50);return;
   }
-  const el=e.target.closest('.it');if(!el)return;
+  const el=e.target.closest('.it,.door');if(!el)return;
   const k=el.dataset.k,x=parseFloat(el.style.left)||79,y=parseFloat(el.style.top)||36;
   const it=SHOP.find(i=>i.id===k);
   if(it&&!S.owned.includes(k)){
@@ -772,7 +774,7 @@ $('#roomScene').addEventListener('click',e=>{
     case'balloons':beep([300,600],.07);popText(x,y-10,'🎈',true);break;
     case'lamp':SND.tap();$('#roomScene').classList.toggle('dark');break;
     case'oven':beep([200,150],.15,'sawtooth');popText(78,40,'🔥 חם!');break;
-    case'door':beep([500,700],.1);popText(x,y-12,'ברוכים הבאים! 👋');break;
+    case'door':beep([500,700],.1);popText(12,26,'ברוכים הבאים! 👋');break;
     case'pic':popText(x,y+12,'🖼️ יפה!');SND.tap();break;
     case'plant':popText(x,y-10,'🌱',true);SND.tap();break;
     case'flowers':popText(x,y-10,'🌸',true);SND.tap();break;
